@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>保险内勤·情绪触发点测评｜手机版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #eef3f7;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, sans-serif;
+            padding: 16px 12px 40px;
+            color: #1a2c38;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        /* 头部 */
+        .hero {
+            background: #0a2b3e;
+            padding: 1.6rem 1.4rem 1.4rem;
+            color: white;
+            border-bottom: 3px solid #ffa724;
+        }
+
+        .hero h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            letter-spacing: -0.2px;
+        }
+
+        .hero h1:before {
+            content: "⚡";
+            font-size: 1.7rem;
+            background: #ffa724;
+            width: 40px;
+            height: 40px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffb347;
+            color: #0a2b3e;
+        }
+
+        .hero .sub {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            opacity: 0.85;
+            border-left: 3px solid #ffa724;
+            padding-left: 14px;
+            line-height: 1.3;
+        }
+
+        /* 问卷内容区 */
+        .questionnaire {
+            padding: 1.4rem 1.2rem 1.8rem;
+        }
+
+        .intro-text {
+            background: #fef5e3;
+            padding: 12px 16px;
+            border-radius: 28px;
+            margin-bottom: 24px;
+            font-size: 0.85rem;
+            color: #7a5c1a;
+            border: 1px solid #ffeaac;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .intro-text span:first-child {
+            font-weight: 700;
+            background: #ffa72420;
+            padding: 4px 12px;
+            border-radius: 50px;
+            align-self: flex-start;
+        }
+
+        /* 问题网格 - 手机优化间距 */
+        .questions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2edf2;
+            padding: 0.9rem 1rem;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.9rem;
+            color: #0b3b4f;
+            line-height: 1.4;
+            padding-right: 4px;
+        }
+
+        /* 选项区域 - 移动端触摸友好，大间距 */
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .option-label {
+            background: #f5fafd;
+            border-radius: 48px;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1f5e7a;
+            transition: 0.1s ease;
+            cursor: pointer;
+            border: 1px solid #d4e3ec;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 68px;
+            justify-content: center;
+            touch-action: manipulation;
+            user-select: none;
+        }
+
+        /* 增大触摸区域 */
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #ffa724;
+            margin: 0;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .option-label:active {
+            background: #ffecce;
+            transform: scale(0.97);
+        }
+
+        /* 按钮区域 */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 0.5rem 0 0.2rem;
+        }
+
+        .btn {
+            border: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: inherit;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            transition: 0.2s;
+            touch-action: manipulation;
+            flex: 1;
+            min-width: 130px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #0a2b3e;
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:active {
+            background: #144d66;
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            background: #f0f4f7;
+            color: #2c6079;
+            border: 1px solid #cbdbe0;
+        }
+
+        .btn-secondary:active {
+            background: #e2eaf0;
+            transform: scale(0.97);
+        }
+
+        /* 结果区域 */
+        .result-area {
+            margin-top: 2rem;
+            border-top: 2px dashed #d0e2eb;
+            padding-top: 1.4rem;
+        }
+
+        .result-card {
+            background: #fefef9;
+            border-radius: 1.8rem;
+            padding: 1.2rem 1.2rem 1.5rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e6f0f5;
+        }
+
+        .result-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #0a2b3e;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .risk-level {
+            background: #0a2b3e0c;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: #ffdeae70;
+            color: #7a5200;
+        }
+
+        .dimension-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dim-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .dim-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .dim-name {
+            color: #2b5f7a;
+        }
+
+        .dim-score {
+            background: #eef2f5;
+            padding: 2px 10px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+        }
+
+        .progress-bar-bg {
+            background: #e0e9ef;
+            border-radius: 30px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #ffa724;
+            width: 0%;
+            height: 100%;
+            border-radius: 30px;
+            transition: width 0.25s ease;
+        }
+
+        .trigger-focus {
+            background: #fef3e0;
+            border-radius: 1rem;
+            padding: 0.8rem 1rem;
+            margin: 0.8rem 0 1rem;
+            border-left: 5px solid #ffa724;
+            font-size: 0.9rem;
+        }
+
+        .advice-box {
+            background: #eaf4f8;
+            border-radius: 1rem;
+            padding: 0.9rem 1rem;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 1rem;
+            color: #7e95a3;
+            border-top: 1px solid #e2edf2;
+            background: #fafcfd;
+        }
+
+        .error-msg {
+            background: #ffe6e5;
+            color: #b13e3e;
+            padding: 12px 16px;
+            border-radius: 50px;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+        .hidden {
+            display: none;
+        }
+
+        /* 手机窄屏优化 */
+        @media (max-width: 500px) {
+            body {
+                padding: 12px 10px;
+            }
+            .hero h1 {
+                font-size: 1.45rem;
+            }
+            .option-label {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+                min-width: 62px;
+            }
+            .btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+            .question-text {
+                font-size: 0.9rem;
+            }
+            .result-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* 增加触摸反馈 */
+        button, .option-label {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>保险内勤 · 情绪触发点测评</h1>
+        <div class="sub">日常场景洞察｜手机端即刻自测 · 获取个人情绪能量报告</div>
+    </div>
+    <div class="questionnaire">
+        <div class="intro-text">
+            <span>📱 手机优化版</span>
+            <span>根据近3个月真实感受选择最符合的频率，每题必选。测评结果将显示你的主要压力维度及调节建议。</span>
+        </div>
+
+        <div id="questionsContainer" class="questions-grid"></div>
+
+        <div id="errorMsg" class="error-msg hidden"></div>
+
+        <div class="action-buttons">
+            <button id="submitBtn" class="btn btn-primary">📊 生成报告</button>
+            <button id="resetBtn" class="btn btn-secondary">🔄 重新测评</button>
+        </div>
+
+        <div id="resultArea" class="result-area"></div>
+    </div>
+    <footer>
+        🌟 看见情绪 · 平衡工作能量 | 保险内勤专属
+    </footer>
+</div>
+
+<script>
+    // ---------- 维度定义 ----------
+    const DIMENSIONS = {
+        LOAD: { name: "📂 工作负荷 & 时间压力", key: "load", maxScore: 12, advice: "学会任务拆解与优先级管理，善用工作清单；每日预留缓冲时间，避免多线程内耗。可尝试番茄工作法，主动与主管沟通资源分配。" },
+        RELATION: { name: "💬 人际关系 & 沟通冲突", key: "relation", maxScore: 12, advice: "练习非暴力沟通，区分事实与情绪；遇到争执可暂停深呼吸，设置“冷静缓冲区”。定期参加团队茶歇，建立支持联盟。" },
+        ROLE: { name: "🎯 角色模糊 & 变动适应", key: "role", maxScore: 8, advice: "主动厘清岗位职责，面对流程变动时记录疑问并向上反馈；制作“职责红绿灯”清单，减少混乱带来的失控感。" },
+        PERFORMANCE: { name: "📈 绩效考核 & 问责压力", key: "performance", maxScore: 8, advice: "关注过程指标而非完美结果，分解KPI为每日小目标；建立自我奖励机制，向优秀同事取经减轻内耗。" }
+    };
+
+    // 题库 (覆盖保险内勤真实场景)
+    const questions = [
+        { text: "日常保单录入/核保/后台操作量巨大，节奏快到令我身心疲惫", dimension: "LOAD" },
+        { text: "与保险代理人沟通业务规则、费用结算时，频繁出现摩擦或反复解释，消耗情绪", dimension: "RELATION" },
+        { text: "同时处理多项紧急任务(如报价、追踪、客户咨询、报表)，我容易变得急躁易怒", dimension: "LOAD" },
+        { text: "部门或同事间配合推诿，导致我的工作推进受阻，内心烦躁", dimension: "RELATION" },
+        { text: "经常需要加班处理单证/系统录入或临时会议，严重挤占个人生活", dimension: "LOAD" },
+        { text: "对于岗位的具体职责边界感到模糊，常常被迫做“份外事”而沮丧", dimension: "ROLE" },
+        { text: "月度/季度考核指标(保费追踪、差错率)让我心理负担极大，睡不安稳", dimension: "PERFORMANCE" },
+        { text: "面对客户或内部的投诉/指责，我很容易情绪失控或陷入自我否定", dimension: "RELATION" },
+        { text: "差错问责或时效考核十分严格，任何小失误都让我高度紧张", dimension: "PERFORMANCE" },
+        { text: "公司频繁更改系统流程或政策规则，我常感到无所适从，挫败感强", dimension: "ROLE" }
+    ];
+
+    // 选项分值 0~4
+    const optionValues = [
+        { label: "从不", value: 0 },
+        { label: "很少", value: 1 },
+        { label: "有时", value: 2 },
+        { label: "经常", value: 3 },
+        { label: "总是", value: 4 }
+    ];
+
+    let currentSelections = new Array(questions.length).fill(null);
+
+    // 渲染问卷（手机优化样式）
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        questions.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            const qText = document.createElement('div');
+            qText.className = 'question-text';
+            qText.innerText = `${idx+1}. ${q.text}`;
+            card.appendChild(qText);
+
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+            optionValues.forEach(opt => {
+                const radioId = `q_${idx}_val_${opt.value}`;
+                const label = document.createElement('label');
+                label.htmlFor = radioId;
+                label.className = 'option-label';
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `question_${idx}`;
+                radio.value = opt.value;
+                radio.id = radioId;
+                if (currentSelections[idx] === opt.value) {
+                    radio.checked = true;
+                }
+                radio.addEventListener('change', (e) => {
+                    currentSelections[idx] = parseInt(e.target.value);
+                    const errDiv = document.getElementById('errorMsg');
+                    if(errDiv && !errDiv.classList.contains('hidden')) errDiv.classList.add('hidden');
+                });
+                label.appendChild(radio);
+                label.appendChild(document.createTextNode(` ${opt.label}`));
+                optionsDiv.appendChild(label);
+            });
+            card.appendChild(optionsDiv);
+            container.appendChild(card);
+        });
+    }
+
+    // 检查全部作答
+    function validateAllAnswered() {
+        for (let i = 0; i < currentSelections.length; i++) {
+            if (currentSelections[i] === null) return false;
+        }
+        return true;
+    }
+
+    // 计算各维度分数
+    function computeScores() {
+        let dimensionScores = { LOAD: 0, RELATION: 0, ROLE: 0, PERFORMANCE: 0 };
+        questions.forEach((q, idx) => {
+            const score = currentSelections[idx];
+            if (score !== null) {
+                dimensionScores[q.dimension] += score;
+            }
+        });
+        return dimensionScores;
+    }
+
+    // 显示结果 (移动端友好)
+    function displayResult() {
+        if (!validateAllAnswered()) {
+            const errDiv = document.getElementById('errorMsg');
+            errDiv.innerText = "⚠️ 还有未完成的题目，请全部选择后再查看测评结果。";
+            errDiv.classList.remove('hidden');
+            errDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+        const errDiv = document.getElementById('errorMsg');
+        if(!errDiv.classList.contains('hidden')) errDiv.classList.add('hidden');
+
+        const scores = computeScores();
+        const dimMeta = {
+            LOAD: { ...DIMENSIONS.LOAD, rawScore: scores.LOAD, max: 12 },
+            RELATION: { ...DIMENSIONS.RELATION, rawScore: scores.RELATION, max: 12 },
+            ROLE: { ...DIMENSIONS.ROLE, rawScore: scores.ROLE, max: 8 },
+            PERFORMANCE: { ...DIMENSIONS.PERFORMANCE, rawScore: scores.PERFORMANCE, max: 8 }
+        };
+
+        // 计算百分比与最高触发维度
+        let dimPercent = {};
+        for (let [key, val] of Object.entries(dimMeta)) {
+            dimPercent[key] = (val.rawScore / val.max) * 100;
+        }
+
+        let maxPercent = -1;
+        let topDimensions = [];
+        for (let [key, pct] of Object.entries(dimPercent)) {
+            if (pct > maxPercent) {
+                maxPercent = pct;
+                topDimensions = [key];
+            } else if (Math.abs(pct - maxPercent) < 0.01 && pct === maxPercent) {
+                topDimensions.push(key);
+            }
+        }
+
+        const totalScore = scores.LOAD + scores.RELATION + scores.ROLE + scores.PERFORMANCE;
+        const maxTotal = 40;
+        const totalPercent = (totalScore / maxTotal) * 100;
+        let riskLevel = '';
+        if (totalPercent < 30) riskLevel = '🌱 轻度触发 · 情绪弹性良好';
+        else if (totalPercent < 55) riskLevel = '📌 中度触发 · 留意部分场景易感';
+        else riskLevel = '⚠️ 高度触发 · 情绪耗竭风险偏高，建议主动调节';
+
+        // 构建结果HTML
+        let resultHtml = `
+            <div class="result-card">
+                <div class="result-title">
+                    <span>📋 情绪触发点报告</span>
+                    <span class="risk-level">${riskLevel}</span>
+                </div>
+                <div class="dimension-stats">
+        `;
+
+        const dimOrder = [
+            { key: "LOAD", title: dimMeta.LOAD.name, score: dimMeta.LOAD.rawScore, max: dimMeta.LOAD.max },
+            { key: "RELATION", title: dimMeta.RELATION.name, score: dimMeta.RELATION.rawScore, max: dimMeta.RELATION.max },
+            { key: "ROLE", title: dimMeta.ROLE.name, score: dimMeta.ROLE.rawScore, max: dimMeta.ROLE.max },
+            { key: "PERFORMANCE", title: dimMeta.PERFORMANCE.name, score: dimMeta.PERFORMANCE.rawScore, max: dimMeta.PERFORMANCE.max }
+        ];
+
+        for (let d of dimOrder) {
+            const pct = (d.score / d.max) * 100;
+            resultHtml += `
+                <div class="dim-item">
+                    <div class="dim-header">
+                        <span class="dim-name">${d.title}</span>
+                        <span class="dim-score">${d.score} / ${d.max} (${Math.round(pct)}%)</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill" style="width: ${pct}%;"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        resultHtml += `</div><div class="trigger-focus">`;
+        const topNames = topDimensions.map(d => {
+            if(d === 'LOAD') return '「工作负荷 & 时间压力」';
+            if(d === 'RELATION') return '「人际关系 & 沟通冲突」';
+            if(d === 'ROLE') return '「角色模糊 & 变动适应」';
+            if(d === 'PERFORMANCE') return '「绩效考核 & 问责压力」';
+            return '';
+        }).join('、');
+        resultHtml += `<strong>🔔 主要情绪触发点：</strong> ${topNames}<br>
+        <span style="font-size:0.8rem;">这些维度得分最高，最容易引发职业情绪波动。优先关注调节建议：</span>
+        </div>`;
+
+        let focusAdvice = '';
+        if (topDimensions.length === 1) {
+            const key = topDimensions[0];
+            if(key === 'LOAD') focusAdvice = DIMENSIONS.LOAD.advice;
+            else if(key === 'RELATION') focusAdvice = DIMENSIONS.RELATION.advice;
+            else if(key === 'ROLE') focusAdvice = DIMENSIONS.ROLE.advice;
+            else if(key === 'PERFORMANCE') focusAdvice = DIMENSIONS.PERFORMANCE.advice;
+        } else {
+            focusAdvice = "多个维度情绪触发强度相当，建议综合时间管理、沟通技巧、角色澄清与绩效认知逐步改善。优先处理当前最困扰的具体任务场景。";
+        }
+
+        resultHtml += `<div class="advice-box">
+            <strong>💡 专属调节锦囊</strong><br>
+            ${focusAdvice}<br><br>
+            <span style="font-size:0.75rem; display:inline-block; margin-top:4px;">✨ 内勤小贴士：每日留10分钟“情绪恢复期”，写三件小成就，主动向支持性同事倾诉，能显著提升心理弹性。</span>
+        </div>`;
+
+        resultHtml += `<div style="margin-top: 18px; font-size:0.75rem; background:#F1F6F9; padding: 10px; border-radius: 20px; text-align:center;">
+        📊 总体情绪触发指数 ${Math.round(totalPercent)}%  |  总分 ${totalScore}/${maxTotal}<br>
+        测评结果仅为自我觉察工具，建议结合实际情况制定个人成长计划。
+        </div>`;
+        resultHtml += `</div>`;
+
+        const resultArea = document.getElementById('resultArea');
+        resultArea.innerHTML = resultHtml;
+        resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // 重置所有
+    function resetAllSelections() {
+        currentSelections = new Array(questions.length).fill(null);
+        for (let i = 0; i < questions.length; i++) {
+            const radios = document.getElementsByName(`question_${i}`);
+            radios.forEach(radio => radio.checked = false);
+        }
+        const resultArea = document.getElementById('resultArea');
+        if(resultArea) resultArea.innerHTML = '';
+        const errDiv = document.getElementById('errorMsg');
+        if(errDiv) errDiv.classList.add('hidden');
+    }
+
+    function bindEvents() {
+        const submitBtn = document.getElementById('submitBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        if(submitBtn) submitBtn.addEventListener('click', displayResult);
+        if(resetBtn) resetBtn.addEventListener('click', resetAllSelections);
+    }
+
+    function init() {
+        renderQuestions();
+        bindEvents();
+    }
+
+    init();
+</script>
+</body>
+</html>
